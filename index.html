@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VertexLab 3DP | Custom 3D Printing</title>
+    <meta name="description" content="Custom PLA and PETG 3D prints. Upload a file, choose material and color, then get a quote.">
+    <link rel="preload" href="assets/hero-3d-printing.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="app.js?v=20260620-2"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="VertexLab 3DP home">
+        <span class="brand-mark">V</span>
+        <span>VertexLab 3DP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="active" href="index.html">Home</a>
+        <a href="quote.html">Quote</a>
+        <a href="info.html">Info</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="quote.html">
+        <i data-lucide="upload-cloud" aria-hidden="true"></i>
+        Get quote
+      </a>
+    </header>
+
+    <main>
+      <section class="home-hero">
+        <div class="home-copy">
+          <p class="eyebrow">PLA and PETG prints</p>
+          <h1>Custom 3D prints, quoted fast.</h1>
+          <p>Upload your model, choose material and color, and get a price estimate before I review the file.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="quote.html">
+              <i data-lucide="file-up" aria-hidden="true"></i>
+              Start quote
+            </a>
+            <a class="secondary-button" href="info.html">View materials</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="3D printing preview">
+          <img src="assets/hero-3d-printing.png" alt="3D printer with colorful parts and filament">
+        </div>
+      </section>
+
+      <section class="quick-path" aria-labelledby="path-title">
+        <div class="section-title">
+          <p class="eyebrow">Straightforward process</p>
+          <h2 id="path-title">What you do</h2>
+        </div>
+        <div class="path-grid">
+          <a href="quote.html">
+            <i data-lucide="upload" aria-hidden="true"></i>
+            <strong>Send the file</strong>
+            <span>STL, OBJ, 3MF, STEP, STP, or ZIP.</span>
+          </a>
+          <a href="quote.html">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <strong>Pick options</strong>
+            <span>PLA or PETG, size, infill, quantity, color.</span>
+          </a>
+          <a href="contact.html">
+            <i data-lucide="message-square" aria-hidden="true"></i>
+            <strong>Get the final quote</strong>
+            <span>I confirm price after checking print time and supports.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>VertexLab 3DP</strong>
+      <span>Custom PLA and PETG 3D printing.</span>
+    </footer>
+  </body>
+</html>

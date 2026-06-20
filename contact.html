@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | VertexLab 3DP</title>
+    <meta name="description" content="Contact VertexLab 3DP about custom 3D printing.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="app.js?v=20260620-2"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="VertexLab 3DP home">
+        <span class="brand-mark">V</span>
+        <span>VertexLab 3DP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="quote.html">Quote</a>
+        <a href="info.html">Info</a>
+        <a class="active" href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="quote.html">
+        <i data-lucide="upload-cloud" aria-hidden="true"></i>
+        Get quote
+      </a>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading narrow">
+        <p class="eyebrow">Contact</p>
+        <h1>Ask a question.</h1>
+        <p>Use this for general messages. Use the quote page if you already have a file.</p>
+      </section>
+
+      <section class="contact-layout">
+        <form class="contact-form" id="contactForm">
+          <div class="field-grid">
+            <label>
+              Name
+              <input id="contactName" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            </label>
+            <label>
+              Email
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea id="contactMessage" name="message" rows="7" required placeholder="Tell me what you need."></textarea>
+          </label>
+          <button class="submit-button" type="submit">
+            <i data-lucide="send" aria-hidden="true"></i>
+            Send message
+          </button>
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-panel">
+          <div>
+            <i data-lucide="file-up" aria-hidden="true"></i>
+            <strong>Have a model ready?</strong>
+            <p>Go straight to the quote form so the file and options come through together.</p>
+            <a class="secondary-button" href="quote.html">Open quote form</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>VertexLab 3DP</strong>
+      <span>Custom PLA and PETG 3D printing.</span>
+    </footer>
+  </body>
+</html>

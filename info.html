@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Print Info | VertexLab 3DP</title>
+    <meta name="description" content="PLA and PETG print material information for custom 3D printed items.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="app.js?v=20260620-2"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="VertexLab 3DP home">
+        <span class="brand-mark">V</span>
+        <span>VertexLab 3DP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="quote.html">Quote</a>
+        <a class="active" href="info.html">Info</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="quote.html">
+        <i data-lucide="upload-cloud" aria-hidden="true"></i>
+        Get quote
+      </a>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading narrow">
+        <p class="eyebrow">Print info</p>
+        <h1>Choose the right material.</h1>
+        <p>PLA is cheaper. PETG is tougher. Color and size affect the final quote.</p>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-panel">
+          <i data-lucide="badge-dollar-sign" aria-hidden="true"></i>
+          <h2>PLA</h2>
+          <p>Best for low-cost prints, display items, prototypes, decor, and clean detail.</p>
+          <ul>
+            <li>Lowest material cost</li>
+            <li>Lots of color options</li>
+            <li>Not ideal for high heat</li>
+          </ul>
+        </article>
+        <article class="info-panel featured">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <h2>PETG</h2>
+          <p>Better for practical parts that need extra toughness, flex, or heat resistance.</p>
+          <ul>
+            <li>Costs more than PLA</li>
+            <li>Good for functional pieces</li>
+            <li>Slightly glossier finish</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="details-list" aria-labelledby="need-title">
+        <div class="section-title">
+          <p class="eyebrow">What affects price</p>
+          <h2 id="need-title">The quote depends on</h2>
+        </div>
+        <div class="detail-row">
+          <span>01</span>
+          <strong>Material</strong>
+          <p>PETG costs more than PLA.</p>
+        </div>
+        <div class="detail-row">
+          <span>02</span>
+          <strong>Size</strong>
+          <p>Larger parts use more filament and printer time.</p>
+        </div>
+        <div class="detail-row">
+          <span>03</span>
+          <strong>Strength</strong>
+          <p>Higher infill or thicker walls increase cost.</p>
+        </div>
+        <div class="detail-row">
+          <span>04</span>
+          <strong>Supports</strong>
+          <p>Complex models may need supports or cleanup.</p>
+        </div>
+        <div class="detail-row">
+          <span>05</span>
+          <strong>Color</strong>
+          <p>Specialty colors may need to be ordered.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>VertexLab 3DP</strong>
+      <span>Custom PLA and PETG 3D printing.</span>
+    </footer>
+  </body>
+</html>

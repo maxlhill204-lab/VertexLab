@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get a Quote | VertexLab 3DP</title>
+    <meta name="description" content="Upload your 3D model and get an estimated PLA or PETG print price.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="app.js?v=20260620-2"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="VertexLab 3DP home">
+        <span class="brand-mark">V</span>
+        <span>VertexLab 3DP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a class="active" href="quote.html">Quote</a>
+        <a href="info.html">Info</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="quote.html">
+        <i data-lucide="upload-cloud" aria-hidden="true"></i>
+        Get quote
+      </a>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <p class="eyebrow">Quote builder</p>
+        <h1>Tell me what you need printed.</h1>
+        <p>Fill out each section. The estimate updates as you choose options.</p>
+      </section>
+
+      <section class="quote-layout" aria-label="Quote form and estimate">
+        <form class="quote-form" id="quoteForm">
+          <section class="form-step">
+            <div class="step-heading">
+              <span>0</span>
+              <div>
+                <h2>Quote or buy</h2>
+                <p>Choose whether you want a quote or to place an order.</p>
+              </div>
+            </div>
+            <div class="option-grid two" role="radiogroup" aria-label="Request type">
+              <label class="option-card compact">
+                <input type="radio" name="requestType" value="quote" checked>
+                <span>
+                  <strong>Get a quote</strong>
+                  <small>I review the file and send the final price.</small>
+                </span>
+              </label>
+              <label class="option-card compact">
+                <input type="radio" name="requestType" value="order">
+                <span>
+                  <strong>Buy now</strong>
+                  <small>Place an order using the estimated total.</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>1</span>
+              <div>
+                <h2>File link</h2>
+                <p>Paste a share link to your model file.</p>
+              </div>
+            </div>
+            <label>
+              Google Drive, Dropbox, OneDrive, or similar link
+              <input id="fileLink" name="fileLink" type="url" required placeholder="https://drive.google.com/...">
+            </label>
+            <p class="helper-text">Make sure link sharing is turned on so I can download the STL, OBJ, 3MF, STEP, STP, or ZIP file.</p>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>2</span>
+              <div>
+                <h2>Material</h2>
+                <p>PETG costs more than PLA.</p>
+              </div>
+            </div>
+            <div class="option-grid two" role="radiogroup" aria-label="Material">
+              <label class="option-card">
+                <input type="radio" name="material" value="PLA" checked>
+                <span>
+                  <strong>PLA</strong>
+                  <small>Best price. Great for prototypes, display parts, and clean detail.</small>
+                </span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="material" value="PETG">
+                <span>
+                  <strong>PETG</strong>
+                  <small>Tougher and more heat resistant. Better for functional parts.</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>3</span>
+              <div>
+                <h2>Size and strength</h2>
+                <p>Pick the closest size. I will confirm after checking the file.</p>
+              </div>
+            </div>
+            <div class="option-grid four" role="radiogroup" aria-label="Estimated size">
+              <label class="option-card compact">
+                <input type="radio" name="size" value="small">
+                <span><strong>Small</strong><small>Keychain, clip, small bracket</small></span>
+              </label>
+              <label class="option-card compact">
+                <input type="radio" name="size" value="medium" checked>
+                <span><strong>Medium</strong><small>Palm-sized part</small></span>
+              </label>
+              <label class="option-card compact">
+                <input type="radio" name="size" value="large">
+                <span><strong>Large</strong><small>Enclosure, mount, decor</small></span>
+              </label>
+              <label class="option-card compact">
+                <input type="radio" name="size" value="xlarge">
+                <span><strong>XL</strong><small>Max bed or multi-part</small></span>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>
+                Quantity
+                <input id="quantity" name="quantity" type="number" min="1" max="100" value="1">
+              </label>
+              <label>
+                Infill
+                <select id="infill" name="infill">
+                  <option value="standard" selected>Standard 20%</option>
+                  <option value="strong">Strong 40%</option>
+                  <option value="solid">Solid 80%</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>4</span>
+              <div>
+                <h2>Color</h2>
+                <p>Choose a swatch or type a custom color.</p>
+              </div>
+            </div>
+            <div class="color-panel">
+              <div>
+                <span class="label-text">Preset colors</span>
+                <div class="swatches" id="swatches" aria-label="Preset colors"></div>
+              </div>
+              <label>
+                Custom color
+                <input id="customColor" name="customColor" type="text" placeholder="Matte black, silk blue, neon green">
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>5</span>
+              <div>
+                <h2>Shipping</h2>
+                <p>Australia-wide estimate based on packed size and weight.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label>
+                Shipping speed
+                <select id="shippingMethod" name="shippingMethod">
+                  <option value="parcel" selected>Parcel Post</option>
+                  <option value="express">Express Post</option>
+                  <option value="pickup">Local pickup / no shipping</option>
+                </select>
+              </label>
+              <label>
+                Postcode
+                <input id="postcode" name="postcode" type="text" inputmode="numeric" maxlength="4" placeholder="2000">
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>
+                Address line
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Street address">
+              </label>
+              <label>
+                Suburb / city
+                <input id="suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="Suburb">
+              </label>
+            </div>
+            <label>
+              State
+              <select id="state" name="state" autocomplete="address-level1">
+                <option value="">Select state</option>
+                <option value="ACT">ACT</option>
+                <option value="NSW">NSW</option>
+                <option value="NT">NT</option>
+                <option value="QLD">QLD</option>
+                <option value="SA">SA</option>
+                <option value="TAS">TAS</option>
+                <option value="VIC">VIC</option>
+                <option value="WA">WA</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="form-step">
+            <div class="step-heading">
+              <span>6</span>
+              <div>
+                <h2>Contact details</h2>
+                <p>Where I should send updates.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label>
+                Name
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+              </label>
+              <label>
+                Email
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+              </label>
+            </div>
+            <label>
+              Notes
+              <textarea id="notes" name="notes" rows="4" placeholder="What is it for? Any strength, finish, deadline, or fit requirements?"></textarea>
+            </label>
+          </section>
+
+          <button class="submit-button" type="submit">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span id="submitLabel">Send quote request</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="estimate-panel" aria-label="Live estimate">
+          <p class="eyebrow">Live estimate</p>
+          <strong id="estimateTotal">$0</strong>
+          <span id="estimateSummary">PLA, medium, quantity 1</span>
+          <div class="estimate-lines" id="estimateLines"></div>
+          <div class="notice">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <p id="estimateNotice">Final print price is confirmed after I review the file. Shipping is an estimate.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>VertexLab 3DP</strong>
+      <span>Custom PLA and PETG 3D printing.</span>
+    </footer>
+  </body>
+</html>
